@@ -1,0 +1,848 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-11-30T08:59:50.243-05:00  INFO 20736 --- [           main] c.h.bodega.BodegaTallerApplication       : Starting BodegaTallerApplication using Java 17.0.21.1 with PID 20736 (D:\TALLER 15\target\classes started by Anderson in D:\TALLER 15)
+2026-11-30T08:59:50.246-05:00  INFO 20736 --- [           main] c.h.bodega.BodegaTallerApplication       : The following 2 profiles are active: "medicion-volumen", "medicion"
+2026-11-30T08:59:50.685-05:00  INFO 20736 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30T08:59:50.753-05:00  INFO 20736 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 58 ms. Found 2 JPA repository interfaces.
+2026-11-30T08:59:51.058-05:00  INFO 20736 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-30T08:59:51.096-05:00  INFO 20736 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-30T08:59:51.120-05:00  INFO 20736 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-30T08:59:51.404-05:00  INFO 20736 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30T08:59:51.429-05:00  INFO 20736 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T08:59:51.560-05:00  INFO 20736 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@77cb452c
+2026-11-30T08:59:51.561-05:00  INFO 20736 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T08:59:52.285-05:00  INFO 20736 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30T08:59:52.331-05:00  INFO 20736 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30T08:59:52.411-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsInitiator    : Statistics initialized [enabled=true]
+2026-11-30T08:59:52.425-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.426-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.513-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.584-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.588-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.658-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.658-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.676-05:00  INFO 20736 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-30T08:59:52.680-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.681-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.696-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.698-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.704-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.704-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 pre-partial-flushes;
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:52.861-05:00  INFO 20736 --- [           main] c.h.bodega.BodegaTallerApplication       : Started BodegaTallerApplication in 3.098 seconds (process running for 3.415)
+2026-11-30T08:59:53.317-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.327-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 24ms, rows: 20
+2026-11-30T08:59:53.332-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    591800 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    641600 nanoseconds spent preparing 1 JDBC statements;
+    3295100 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623377687901 nanoseconds spent executing 1 pre-partial-flushes;
+    9500 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.334-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.336-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.337-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    23300 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    51500 nanoseconds spent preparing 1 JDBC statements;
+    915100 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623466414901 nanoseconds spent executing 1 pre-partial-flushes;
+    3800 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.337-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.339-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.341-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    13600 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    53300 nanoseconds spent preparing 1 JDBC statements;
+    907100 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623471111801 nanoseconds spent executing 1 pre-partial-flushes;
+    1600 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.342-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.344-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.346-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    12500 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    68000 nanoseconds spent preparing 1 JDBC statements;
+    817500 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623475584501 nanoseconds spent executing 1 pre-partial-flushes;
+    3600 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.346-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.348-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 2ms, rows: 20
+2026-11-30T08:59:53.349-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    10700 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    43400 nanoseconds spent preparing 1 JDBC statements;
+    1432200 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623479775901 nanoseconds spent executing 1 pre-partial-flushes;
+    2200 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.351-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.352-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.354-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    19600 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    46200 nanoseconds spent preparing 1 JDBC statements;
+    806300 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623484339101 nanoseconds spent executing 1 pre-partial-flushes;
+    3400 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.355-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.357-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 2ms, rows: 20
+2026-11-30T08:59:53.358-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    19800 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    56200 nanoseconds spent preparing 1 JDBC statements;
+    845600 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623488476501 nanoseconds spent executing 1 pre-partial-flushes;
+    4300 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.359-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.361-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.362-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    13700 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    42200 nanoseconds spent preparing 1 JDBC statements;
+    800800 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623492833601 nanoseconds spent executing 1 pre-partial-flushes;
+    3000 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.362-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.365-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.366-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    16900 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    23800 nanoseconds spent preparing 1 JDBC statements;
+    913500 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623496755701 nanoseconds spent executing 1 pre-partial-flushes;
+    1900 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.366-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.368-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.369-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    16900 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    124500 nanoseconds spent preparing 1 JDBC statements;
+    957600 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623500271601 nanoseconds spent executing 1 pre-partial-flushes;
+    5800 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.370-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.371-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.372-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    15200 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    26300 nanoseconds spent preparing 1 JDBC statements;
+    794100 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623504045301 nanoseconds spent executing 1 pre-partial-flushes;
+    2100 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.375-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.377-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 2ms, rows: 20
+2026-11-30T08:59:53.378-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    15700 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    60000 nanoseconds spent preparing 1 JDBC statements;
+    1227400 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623507801201 nanoseconds spent executing 1 pre-partial-flushes;
+    3300 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.379-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.381-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.382-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    21500 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    82600 nanoseconds spent preparing 1 JDBC statements;
+    766900 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623512677301 nanoseconds spent executing 1 pre-partial-flushes;
+    1900 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.382-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.385-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.386-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    20100 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    37000 nanoseconds spent preparing 1 JDBC statements;
+    731100 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623516618701 nanoseconds spent executing 1 pre-partial-flushes;
+    2900 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.386-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.387-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.388-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    19300 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    38800 nanoseconds spent preparing 1 JDBC statements;
+    608400 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623519804801 nanoseconds spent executing 1 pre-partial-flushes;
+    1500 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.391-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.392-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.392-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    18100 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    43400 nanoseconds spent preparing 1 JDBC statements;
+    802400 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623524132101 nanoseconds spent executing 1 pre-partial-flushes;
+    6300 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.394-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.396-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.396-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    17100 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    55200 nanoseconds spent preparing 1 JDBC statements;
+    824500 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623527658601 nanoseconds spent executing 1 pre-partial-flushes;
+    3000 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.397-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.399-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.399-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    11900 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    36600 nanoseconds spent preparing 1 JDBC statements;
+    605600 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623531025801 nanoseconds spent executing 1 pre-partial-flushes;
+    3100 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.401-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.402-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.402-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    20900 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    42900 nanoseconds spent preparing 1 JDBC statements;
+    694800 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623534636901 nanoseconds spent executing 1 pre-partial-flushes;
+    3200 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-11-30T08:59:53.405-05:00 DEBUG 20736 --- [           main] org.hibernate.SQL                        : 
+    select
+        p1_0.id,
+        p1_0.nombre,
+        p1_0.precio 
+    from
+        demo_consultas.producto p1_0 
+    where
+        p1_0.activo=true 
+        and p1_0.id>? 
+    order by
+        p1_0.id 
+    fetch
+        first ? rows only
+2026-11-30T08:59:53.406-05:00 DEBUG 20736 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select new com.homerios.bodega.dto.ProductoResumen(p.id, p.nombre, p.precio)
+from Producto p
+where p.activo = true and p.id > :ultimoId
+order by p.id
+, time: 1ms, rows: 20
+2026-11-30T08:59:53.407-05:00  INFO 20736 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    39400 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    39200 nanoseconds spent preparing 1 JDBC statements;
+    1026000 nanoseconds spent executing 1 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    870623538112301 nanoseconds spent executing 1 pre-partial-flushes;
+    2200 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+=== MEDICION VOLUMEN ===
+filas por pagina=20
+filas acumuladas=400
+iteraciones=20
+tiempo aplicacion total ms=542
+tiempo aplicacion promedio ms=27
+sentencias preparadas=20
+consultas ejecutadas=20
+entidades cargadas=0
+=== FIN MEDICION ===
+2026-11-30T08:59:53.417-05:00  INFO 20736 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30T08:59:53.419-05:00  INFO 20736 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-30T08:59:53.428-05:00  INFO 20736 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

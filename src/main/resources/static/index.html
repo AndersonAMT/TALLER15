@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta de productos con filtros y paginación sobre PostgreSQL">
+    <title>Bodega · Consulta de productos</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f5f7fa;
+            --surface: #fff;
+            --ink: #14213d;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --accent: #3b5bdb;
+            --accent-dark: #2f49b5;
+            --accent-soft: #edf2ff;
+            --ok: #0b7a54;
+            --ok-soft: #e7f7f0;
+            --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05);
+            --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        a { color: var(--accent); }
+        :focus-visible { outline: 3px solid rgba(59,91,219,.4); outline-offset: 2px; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 18px 44px; }
+        .top { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+        .eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+        h1 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.8rem); letter-spacing: -.02em; }
+        .sub { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .metric { padding: 14px 16px; }
+        .metric__label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+        .metric__value { display: block; margin-top: 4px; font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+        .section-title { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+        .filters { padding: 18px; margin-bottom: 16px; }
+        .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; align-items: end; }
+        label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 5px; }
+        input, select { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+        input:focus, select:focus { border-color: var(--accent); }
+        .check { display: flex; align-items: center; gap: 8px; height: 36px; }
+        .check input { width: 16px; height: 16px; accent-color: var(--accent); }
+        .check label { margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); font-weight: 600; }
+        .buttons { display: flex; gap: 8px; }
+        .btn { font: inherit; font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+        .btn:hover:not(:disabled) { border-color: #b9c7f5; background: var(--accent-soft); }
+        .btn:disabled { opacity: .45; cursor: not-allowed; }
+        .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .btn--primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+        .results { overflow: hidden; }
+        .toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #fbfcfe; }
+        .sizes { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .sizes span { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin-right: 3px; }
+        .size { font: inherit; font-family: var(--mono); font-size: 12px; min-width: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--muted); cursor: pointer; }
+        .size[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+        .pager { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+        .status { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+        .history { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+        .history span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin-right: 3px; }
+        .chip { font: inherit; font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); cursor: pointer; }
+        .chip[aria-current="page"] { background: var(--accent-soft); border-color: #b9c7f5; color: var(--accent); font-weight: 700; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 18px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+        th { background: #fbfcfe; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
+        tbody tr:last-child td { border-bottom: 0; }
+        tbody tr:hover { background: #fafbff; }
+        td.num { font-family: var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+        td.price { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+        td.state { font-size: 11px; font-weight: 700; }
+        td.state.activo { color: var(--ok); }
+        td.state.inactivo { color: #b42318; }
+        .empty { padding: 24px; text-align: center; color: var(--muted); }
+        .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 18px; border-top: 1px solid var(--line); background: #fbfcfe; }
+        .cursor { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+        @media (max-width:600px) {
+            .toolbar, .history, .foot { padding-left: 12px; padding-right: 12px; }
+            th, td { padding-left: 12px; padding-right: 12px; }
+            .pager { width: 100%; }
+            .pager .btn { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header class="top">
+        <div>
+            <p class="eyebrow">Bodega · datos en vivo</p>
+            <h1>Consulta de productos</h1>
+            <p class="sub">Filtros ejecutados en SQL y paginación por identificador.</p>
+        </div>
+    </header>
+
+    <section class="summary" aria-label="Resumen de los datos filtrados">
+        <div class="card metric"><span class="metric__label">Registros filtrados</span><span class="metric__value" id="m-filtrados">—</span></div>
+        <div class="card metric"><span class="metric__label">Activos</span><span class="metric__value" id="m-activos">—</span></div>
+        <div class="card metric"><span class="metric__label">Categorías</span><span class="metric__value" id="m-categorias">—</span></div>
+        <div class="card metric"><span class="metric__label">Valor de inventario</span><span class="metric__value" id="m-inventario">—</span></div>
+    </section>
+
+    <section class="card filters" aria-labelledby="filtros-titulo">
+        <h2 class="section-title" id="filtros-titulo">Filtros</h2>
+        <form id="form-filtros">
+            <div class="fields">
+                <div>
+                    <label for="f-nombre">Nombre contiene</label>
+                    <input id="f-nombre" type="search" placeholder="Ej. Arroz" autocomplete="off">
+                </div>
+                <div>
+                    <label for="f-categoria">Categoría</label>
+                    <select id="f-categoria"><option value="0">Todas</option></select>
+                </div>
+                <div>
+                    <label for="f-precio">Precio desde</label>
+                    <input id="f-precio" type="number" min="0" step="0.01" placeholder="0.00">
+                </div>
+                <div>
+                    <label for="f-stock">Stock mayor a</label>
+                    <input id="f-stock" type="number" min="0" step="1" placeholder="20">
+                </div>
+                <div class="check">
+                    <input id="f-activos" type="checkbox" checked>
+                    <label for="f-activos">Solo activos</label>
+                </div>
+                <div class="buttons">
+                    <button class="btn btn--primary" type="submit">Aplicar</button>
+                    <button class="btn" type="button" id="limpiar">Limpiar</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="card results" aria-labelledby="resultados-titulo">
+        <h2 class="section-title" id="resultados-titulo" style="padding:16px 18px 0;margin:0">Resultados</h2>
+        <div class="toolbar">
+            <div class="sizes" role="group" aria-label="Filas por página">
+                <span>Filas por página</span>
+                <button class="size" type="button" data-size="5" aria-pressed="false">5</button>
+                <button class="size" type="button" data-size="10" aria-pressed="true">10</button>
+                <button class="size" type="button" data-size="20" aria-pressed="false">20</button>
+                <button class="size" type="button" data-size="50" aria-pressed="false">50</button>
+            </div>
+            <div class="pager">
+                <span class="status" id="estado" aria-live="polite">Cargando…</span>
+                <button class="btn" type="button" id="primera">Primera</button>
+                <button class="btn" type="button" id="anterior">Anterior</button>
+                <button class="btn btn--primary" type="button" id="siguiente">Siguiente</button>
+            </div>
+        </div>
+        <div class="history" id="historial" aria-label="Historial de paginación"></div>
+        <div class="table-wrap">
+            <table>
+                <thead id="cabecera"></thead>
+                <tbody id="cuerpo"></tbody>
+            </table>
+        </div>
+        <div class="empty" id="vacio" hidden>No hay productos con estos filtros.</div>
+        <div class="foot">
+            <span class="cursor" id="cursor">ultimoId: —</span>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const estado = {
+        tamano: 10,
+        cursor: 0,
+        siguiente: 0,
+        totalFiltrados: 0,
+        historial: [0],
+        filtros: { categoriaId: 0, nombre: '', precioMinimo: '', stockMayorA: '', soloActivos: true }
+    };
+    const $ = (id) => document.getElementById(id);
+    let categoriasListas = false;
+
+    const numero = (valor, decimales = 0) =>
+        Number(valor).toLocaleString('es-PE', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+
+    function leerFiltros() {
+        estado.filtros = {
+            categoriaId: Number($('f-categoria').value),
+            nombre: $('f-nombre').value.trim(),
+            precioMinimo: $('f-precio').value,
+            stockMayorA: $('f-stock').value,
+            soloActivos: $('f-activos').checked
+        };
+    }
+
+    function parametros(cursor) {
+        const f = estado.filtros;
+        const p = new URLSearchParams({
+            tamano: estado.tamano,
+            ultimoId: cursor,
+            categoriaId: f.categoriaId,
+            nombre: f.nombre,
+            precioMinimo: f.precioMinimo,
+            stockMayorA: f.stockMayorA,
+            soloActivos: String(f.soloActivos)
+        });
+        return p.toString();
+    }
+
+    function pintarCategorias(categorias) {
+        if (categoriasListas) return;
+        const seleccion = $('f-categoria');
+        const actual = seleccion.value;
+        seleccion.replaceChildren(new Option('Todas', '0'));
+        categorias.forEach(([id, nombre]) => seleccion.add(new Option(nombre, id)));
+        seleccion.value = actual;
+        categoriasListas = true;
+    }
+
+    function pintarHistorial() {
+        const contenedor = $('historial');
+        contenedor.replaceChildren();
+        const etiqueta = document.createElement('span');
+        etiqueta.textContent = 'Historial de ultimoId';
+        contenedor.appendChild(etiqueta);
+
+        estado.historial.forEach((cursor, indice) => {
+            const actual = indice === estado.historial.length - 1;
+            if (indice > 0) {
+                const separador = document.createElement('span');
+                separador.textContent = '›';
+                contenedor.appendChild(separador);
+            }
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chip';
+            chip.textContent = 'P' + (indice + 1) + ': ' + numero(cursor);
+            chip.setAttribute('aria-current', actual ? 'page' : 'false');
+            chip.addEventListener('click', () => {
+                estado.historial = estado.historial.slice(0, indice + 1);
+                cargar(cursor);
+            });
+            contenedor.appendChild(chip);
+        });
+    }
+
+    function pintar(datos) {
+        $('cabecera').replaceChildren();
+        $('cuerpo').replaceChildren();
+        const tr = document.createElement('tr');
+        datos.columnas.forEach((nombre) => {
+            const th = document.createElement('th');
+            th.textContent = nombre;
+            tr.appendChild(th);
+        });
+        $('cabecera').appendChild(tr);
+
+        datos.filas.forEach((fila) => {
+            const row = document.createElement('tr');
+            fila.forEach((valor, indice) => {
+                const td = document.createElement('td');
+                td.textContent = valor;
+                if (indice === 0 || indice === 3 || indice === 4) td.className = 'num';
+                if (indice === 3) td.className = 'price';
+                if (indice === 5) td.className = 'state ' + (valor === 'activo' ? 'activo' : 'inactivo');
+                row.appendChild(td);
+            });
+            $('cuerpo').appendChild(row);
+        });
+        $('vacio').hidden = datos.filas.length > 0;
+
+        estado.siguiente = datos.siguienteUltimoId;
+        $('estado').textContent = 'Página ' + estado.historial.length + ' · ' + datos.filas.length + ' filas de ' + numero(estado.totalFiltrados);
+        $('cursor').textContent = 'ultimoId: ' + numero(datos.ultimoId) + ' · próximo: ' + numero(datos.siguienteUltimoId);
+        $('primera').disabled = estado.historial.length === 1;
+        $('anterior').disabled = estado.historial.length === 1;
+        $('siguiente').disabled = !datos.haySiguiente;
+        document.querySelectorAll('.size').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.size) === estado.tamano)));
+        pintarHistorial();
+    }
+
+    async function cargarResumen() {
+        try {
+            const respuesta = await fetch('/api/resumen?' + parametros(0));
+            if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+            const datos = await respuesta.json();
+            estado.totalFiltrados = datos.totalFiltrados;
+            $('m-filtrados').textContent = numero(datos.totalFiltrados);
+            $('m-activos').textContent = numero(datos.totalActivos);
+            $('m-categorias').textContent = numero(datos.categoriasDistintas);
+            $('m-inventario').textContent = 'S/ ' + numero(datos.valorInventario, 2);
+            pintarCategorias(datos.categorias);
+            $('estado').textContent = 'Página ' + estado.historial.length + ' · filas de ' + numero(estado.totalFiltrados);
+        } catch (error) {
+            $('estado').textContent = 'No se pudo cargar el resumen: ' + error.message;
+        }
+    }
+
+    async function cargar(cursor) {
+        $('siguiente').disabled = true;
+        try {
+            const respuesta = await fetch('/api/paginacion?' + parametros(cursor));
+            if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+            const datos = await respuesta.json();
+            estado.cursor = cursor;
+            pintar(datos);
+        } catch (error) {
+            $('estado').textContent = 'No se pudo cargar: ' + error.message;
+        }
+    }
+
+    $('form-filtros').addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        leerFiltros();
+        estado.historial = [0];
+        cargarResumen();
+        cargar(0);
+    });
+
+    $('limpiar').addEventListener('click', () => {
+        $('f-nombre').value = '';
+        $('f-categoria').value = '0';
+        $('f-precio').value = '';
+        $('f-stock').value = '';
+        $('f-activos').checked = true;
+        $('form-filtros').requestSubmit();
+    });
+
+    document.querySelectorAll('.size').forEach((boton) => {
+        boton.addEventListener('click', () => {
+            estado.tamano = Number(boton.dataset.size);
+            estado.historial = [0];
+            cargar(0);
+        });
+    });
+
+    $('primera').addEventListener('click', () => { estado.historial = [0]; cargar(0); });
+    $('anterior').addEventListener('click', () => {
+        estado.historial.pop();
+        cargar(estado.historial[estado.historial.length - 1]);
+    });
+    $('siguiente').addEventListener('click', () => {
+        const proximo = estado.siguiente;
+        estado.historial.push(proximo);
+        cargar(proximo);
+    });
+
+    leerFiltros();
+    cargarResumen();
+    cargar(0);
+</script>
+</body>
+</html>

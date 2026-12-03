@@ -1,0 +1,20 @@
+ANALYZE
+=== EXPLAIN después del índice (4 productos) ===
+                                                  QUERY PLAN                                                   
+---------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.07..1.07 rows=2 width=23) (actual time=0.015..0.017 rows=2 loops=1)
+   Buffers: shared hit=1
+   ->  Sort  (cost=1.07..1.07 rows=2 width=23) (actual time=0.013..0.015 rows=2 loops=1)
+         Sort Key: id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=1
+         ->  Seq Scan on producto  (cost=0.00..1.06 rows=2 width=23) (actual time=0.004..0.006 rows=2 loops=1)
+               Filter: (activo AND (precio >= 4.00) AND (categoria_id = 1))
+               Rows Removed by Filter: 2
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=29 read=1
+ Planning Time: 0.313 ms
+ Execution Time: 0.034 ms
+(14 rows)
+

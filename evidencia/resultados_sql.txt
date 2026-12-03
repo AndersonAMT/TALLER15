@@ -1,0 +1,49 @@
+=== T2: nombre y precio de activos con stock > 20 ===
+ id |    nombre    | precio 
+----+--------------+--------
+  2 | Arroz 1 kg   |   4.50
+  4 | Agua 1 litro |   2.50
+(2 rows)
+
+=== T5: producto con nombre de categoría ===
+ id | nombre_producto | nombre_categoria 
+----+-----------------+------------------
+  1 | Azúcar 1 kg     | Abarrotes
+  2 | Arroz 1 kg      | Abarrotes
+  3 | Jugo de cocona  | Bebidas
+  4 | Agua 1 litro    | Bebidas
+(4 rows)
+
+=== T6: valor de inventario por categoría ===
+ categoria_id | cantidad | valor_inventario 
+--------------+----------+------------------
+            1 |        2 |           215.00
+            2 |        2 |           150.00
+(2 rows)
+
+=== T7: función (SELECT) ===
+ id |   nombre    | precio 
+----+-------------+--------
+  1 | Azúcar 1 kg |   4.00
+  2 | Arroz 1 kg  |   4.50
+(2 rows)
+
+=== T7: procedimiento (CALL) ===
+ p_cantidad 
+------------
+          2
+(1 row)
+
+=== T8: paginación por cursor, 2 por página ===
+ id |   nombre    | precio 
+----+-------------+--------
+  1 | Azúcar 1 kg |   4.00
+  2 | Arroz 1 kg  |   4.50
+(2 rows)
+
+ id |     nombre     | precio 
+----+----------------+--------
+  3 | Jugo de cocona |   5.00
+  4 | Agua 1 litro   |   2.50
+(2 rows)
+

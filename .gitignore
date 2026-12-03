@@ -1,0 +1,23 @@
+# Build de Maven
+target/
+*.class
+
+# Entornos de desarrollo
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Bloqueos de Office
+~$*
+
+# Memoria local de herramientas (Engram y similares)
+.engram/
+*.engram

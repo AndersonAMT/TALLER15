@@ -1,0 +1,8 @@
+INSERT 0 18
+INSERT 0 200000
+ANALYZE
+ productos_totales | activos 
+-------------------+---------
+            200004 |  180004
+(1 row)
+

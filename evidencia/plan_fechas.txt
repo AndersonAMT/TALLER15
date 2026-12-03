@@ -1,0 +1,26 @@
+=== Conversión sobre la columna: el índice normal no sirve ===
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Seq Scan on venta  (cost=0.00..1.04 rows=1 width=28) (actual time=0.029..0.032 rows=2 loops=1)
+   Filter: ((fecha)::date = '2026-11-01'::date)
+   Rows Removed by Filter: 1
+   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=84 read=1
+ Planning Time: 3.215 ms
+ Execution Time: 0.078 ms
+(8 rows)
+
+=== Intervalo semiabierto: la columna queda intacta ===
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on venta  (cost=0.00..1.04 rows=1 width=28) (actual time=0.024..0.149 rows=2 loops=1)
+   Filter: ((fecha >= '2026-11-01 00:00:00'::timestamp without time zone) AND (fecha < '2026-11-02 00:00:00'::timestamp without time zone))
+   Rows Removed by Filter: 1
+   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.173 ms
+ Execution Time: 0.162 ms
+(8 rows)
+

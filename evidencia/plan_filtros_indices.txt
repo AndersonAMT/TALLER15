@@ -1,0 +1,95 @@
+DROP INDEX
+=== ANTES: nombre ilike, sin ├¡ndice ===
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=4642.95..4643.06 rows=1 width=217) (actual rows=9 loops=1)
+   Buffers: shared hit=1881
+   ->  Gather Merge  (cost=4642.95..4643.06 rows=1 width=217) (actual rows=9 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=1881
+         ->  Sort  (cost=3642.94..3642.94 rows=1 width=217) (actual rows=4 loops=2)
+               Sort Key: p.id
+               Sort Method: quicksort  Memory: 26kB
+               Buffers: shared hit=1881
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               ->  Nested Loop  (cost=0.16..3642.93 rows=1 width=217) (actual rows=4 loops=2)
+                     Buffers: shared hit=1874
+                     ->  Parallel Seq Scan on producto p  (cost=0.00..3634.74 rows=1 width=43) (actual rows=4 loops=2)
+                           Filter: ((NOT activo) AND (id > 0) AND ((nombre)::text ~~* '%volumen 0000%'::text))
+                           Rows Removed by Filter: 99998
+                           Buffers: shared hit=1870
+                     ->  Memoize  (cost=0.16..8.18 rows=1 width=182) (actual rows=1 loops=9)
+                           Cache Key: p.categoria_id
+                           Cache Mode: logical
+                           Hits: 7  Misses: 2  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+                           Buffers: shared hit=4
+                           ->  Index Scan using categoria_pkey on categoria c  (cost=0.15..8.17 rows=1 width=182) (actual rows=1 loops=2)
+                                 Index Cond: (id = p.categoria_id)
+                                 Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=147
+ Planning Time: 2.082 ms
+ Execution Time: 48.609 ms
+(29 rows)
+
+CREATE EXTENSION
+psql:sql/volumen/03_indices_filtros.sql:20: NOTICE:  la extensi├│n ┬½pg_trgm┬╗ ya existe, omitiendo
+CREATE INDEX
+ANALYZE
+=== DESPUES: nombre ilike, con pg_trgm ===
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=193.47..193.48 rows=2 width=216) (actual rows=9 loops=1)
+   Buffers: shared hit=411
+   ->  Sort  (cost=193.47..193.48 rows=2 width=216) (actual rows=9 loops=1)
+         Sort Key: p.id
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=411
+         ->  Nested Loop  (cost=103.14..193.46 rows=2 width=216) (actual rows=9 loops=1)
+               Buffers: shared hit=411
+               ->  Bitmap Heap Scan on producto p  (cost=102.99..177.09 rows=2 width=42) (actual rows=9 loops=1)
+                     Recheck Cond: ((nombre)::text ~~* '%volumen 0000%'::text)
+                     Rows Removed by Index Recheck: 909
+                     Filter: ((NOT activo) AND (id > 0))
+                     Rows Removed by Filter: 90
+                     Heap Blocks: exact=18
+                     Buffers: shared hit=393
+                     ->  Bitmap Index Scan on idx_producto_nombre_trgm  (cost=0.00..102.99 rows=20 width=0) (actual rows=1008 loops=1)
+                           Index Cond: ((nombre)::text ~~* '%volumen 0000%'::text)
+                           Buffers: shared hit=375
+               ->  Index Scan using categoria_pkey on categoria c  (cost=0.15..8.17 rows=1 width=182) (actual rows=1 loops=9)
+                     Index Cond: (id = p.categoria_id)
+                     Buffers: shared hit=18
+ Planning:
+   Buffers: shared hit=52
+ Planning Time: 0.917 ms
+ Execution Time: 8.570 ms
+(25 rows)
+
+=== stock > 20: plan elegido sin ├¡ndice por stock ===
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.58..1.61 rows=11 width=216) (actual rows=11 loops=1)
+   Buffers: shared hit=22
+   ->  Nested Loop  (cost=0.58..11013.23 rows=117475 width=216) (actual rows=11 loops=1)
+         Buffers: shared hit=22
+         ->  Index Scan using producto_pkey on producto p  (cost=0.42..8077.50 rows=117475 width=42) (actual rows=11 loops=1)
+               Index Cond: (id > 0)
+               Filter: (activo AND (stock > 20))
+               Rows Removed by Filter: 22
+               Buffers: shared hit=4
+         ->  Memoize  (cost=0.16..0.18 rows=1 width=182) (actual rows=1 loops=11)
+               Cache Key: p.categoria_id
+               Cache Mode: logical
+               Hits: 2  Misses: 9  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+               Buffers: shared hit=18
+               ->  Index Scan using categoria_pkey on categoria c  (cost=0.15..0.17 rows=1 width=182) (actual rows=1 loops=9)
+                     Index Cond: (id = p.categoria_id)
+                     Buffers: shared hit=18
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.257 ms
+ Execution Time: 0.062 ms
+(21 rows)
+

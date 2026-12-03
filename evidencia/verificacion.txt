@@ -1,0 +1,19 @@
+ id |  nombre   
+----+-----------
+  1 | Abarrotes
+  2 | Bebidas
+(2 rows)
+
+ id | categoria_id |     nombre     | precio | stock | activo 
+----+--------------+----------------+--------+-------+--------
+  1 |            1 | Azúcar 1 kg    |   4.00 |    20 | t
+  2 |            1 | Arroz 1 kg     |   4.50 |    30 | t
+  3 |            2 | Jugo de cocona |   5.00 |    10 | t
+  4 |            2 | Agua 1 litro   |   2.50 |    40 | t
+(4 rows)
+
+ total_productos 
+-----------------
+               4
+(1 row)
+
